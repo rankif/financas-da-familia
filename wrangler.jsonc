@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "financas",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  // O Worker decide antes de entregar qualquer arquivo: nada em public/ é aberto por padrão
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  // preview_database_id é só o nome do banco local
+  "d1_databases": [{ "binding": "DB", "database_name": "financas", "database_id": "COLOQUE-AQUI-O-ID-DO-SEU-BANCO", "preview_database_id": "00000000-0000-0000-0000-000000000000" }],
+  // Perto do banco (leste dos EUA): cada tela faz várias consultas
+  "placement": { "region": "aws:us-east-1" },
+  // Só é chamada se alguém ligar em "Categorias com IA". No computador ela fica fora do ar (`wrangler dev --local`), e o item vai para "Revisar"
+  "ai": { "binding": "AI" },
+  // Identifica a publicação; entra no endereço do CSS e do JavaScript
+  "version_metadata": { "binding": "VERSAO" },
+  // Sem log de requisição nem trace: o endereço traz o link de ativação
+  "observability": { "enabled": true, "logs": { "invocation_logs": false }, "traces": { "enabled": false } }
+}

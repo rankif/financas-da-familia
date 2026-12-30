@@ -1,0 +1,21 @@
+{
+  "name": "financas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply financas --local && wrangler dev --local",
+    "test": "tsc && node --test test/*.test.ts",
+    "types": "wrangler types",
+    "usuario": "node scripts/usuario.ts",
+    "limpar": "node scripts/limpar.ts",
+    "backup": "mkdir -p backups && wrangler d1 export financas --remote --output backups/financas-$(date +%F).sql"
+  },
+  "dependencies": {
+    "hono": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

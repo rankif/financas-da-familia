@@ -1,0 +1,63 @@
+@font-face { font-family: Figtree; src: url(/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap }
+:root {
+  color-scheme: light dark;
+  --campo: 50px;
+  --fundo: light-dark(#f5f6f5, #141917); --cartao: light-dark(#fff, #1e2522); --suave: light-dark(#eaeeeb, #2a332f);
+  --texto: light-dark(#171d1a, #f0f4f1); --fraco: light-dark(#515c56, #aab6af); --linha: light-dark(#e0e5e2, #313b36); --borda: light-dark(#849189, #728078);
+  --acao: light-dark(#22603f, #7cc79b); --sobre-acao: light-dark(#fff, #0e2a1b);
+  --alerta: light-dark(#fdf0d3, #3b301a); --sobre-alerta: light-dark(#694600, #f5d48e);
+  --sombra: light-dark(rgb(20 40 30/.09), rgb(0 0 0/.35));
+}
+/* Escolha da pessoa; sem ela, segue o aparelho. */
+:root[data-tema=claro] { color-scheme: light }
+:root[data-tema=escuro] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.5 Figtree, system-ui, sans-serif; min-height: 100dvh; overflow-wrap: anywhere }
+h1, h2, p, ul { margin: 0 }
+h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.01em }
+h2 { font-size: 17px }
+a { color: var(--acao); font-weight: 600 }
+:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px }
+button, input, select { font: inherit; color: inherit }
+button { cursor: pointer }
+[hidden] { display: none !important }
+
+.acesso main { width: min(400px, 100%); margin: auto; padding: max(40px, env(safe-area-inset-top)) 20px 40px; display: grid; gap: 16px }
+.marca { color: var(--fraco); font-weight: 600 }
+.passo, .dica, small { color: var(--fraco); font-size: 15px }
+form { display: grid; gap: 8px }
+label { font-size: 15px; font-weight: 600; margin-top: 6px }
+/* Todos os campos têm a mesma caixa. Sem `appearance: none`, o iPhone ignora a altura de listas, datas e buscas e usa a dele. */
+input:not([type=checkbox], [type=radio], [type=hidden], [type=range]), select {
+  appearance: none; -webkit-appearance: none; display: block; width: 100%; height: var(--campo); margin: 0; padding: 0 14px;
+  border: 1px solid var(--borda); border-radius: 12px; background: var(--cartao); font-size: 16px; line-height: 1.3; text-align: left;
+}
+/* A seta das listas é desenhada aqui, porque a nativa saiu junto. */
+select {
+  padding-right: 34px; text-overflow: ellipsis; cursor: pointer; background-repeat: no-repeat;
+  background-image: linear-gradient(45deg, transparent 50%, var(--fraco) 50%), linear-gradient(135deg, var(--fraco) 50%, transparent 50%);
+  background-size: 6px 6px; background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+}
+::placeholder { color: var(--fraco); opacity: .85 }
+input[type=number] { appearance: textfield; -webkit-appearance: textfield }
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button { appearance: none; -webkit-appearance: none; margin: 0 }
+/* Data no iPhone: sem a aparência nativa, o texto sobe para o topo. A linha com a altura do campo o centraliza de qualquer jeito. */
+::-webkit-date-and-time-value { margin: 0; text-align: left; line-height: calc(var(--campo) - 2px) }
+::-webkit-calendar-picker-indicator { margin: 0; cursor: pointer }
+.codigo.codigo { text-align: center; font-size: 26px; font-weight: 600; letter-spacing: .2em; font-variant-numeric: tabular-nums }
+.senha { position: relative }
+.senha.senha input { padding-right: 96px }
+.senha button { position: absolute; right: 3px; top: 3px; height: 44px; padding: 0 12px; border: 0; background: none; color: var(--acao); font-weight: 600; font-size: 15px }
+.botao, .botao2 { display: grid; place-items: center; width: 100%; min-height: var(--campo); padding: 8px 16px; border-radius: 12px; font-weight: 600; text-align: center; text-decoration: none; margin-top: 8px }
+.botao { border: 0; background: var(--acao); color: var(--sobre-acao) }
+.botao2 { border: 1px solid var(--borda); background: var(--cartao); color: var(--texto) }
+.texto { border: 0; background: none; color: var(--acao); font-weight: 600; min-height: 44px; padding: 0 4px }
+.aviso { border-radius: 12px; padding: 12px 14px }
+.erro { background: var(--alerta); color: var(--sobre-alerta) }
+.certo { background: var(--suave) }
+.chave { display: flex; align-items: center; gap: 8px; background: var(--suave); border-radius: 12px; padding: 8px 8px 8px 14px }
+.chave code { flex: 1; font-size: 16px }
+.chave button { border: 0; background: none; color: var(--acao); font-weight: 600; min-height: 44px; padding: 0 8px }
+pre { margin: 0; background: var(--suave); border-radius: 12px; padding: 16px; font-size: 17px; line-height: 1.7; columns: 2; user-select: all }
+.marcar { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px }
+.marcar input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--acao) }

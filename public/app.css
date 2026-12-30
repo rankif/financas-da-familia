@@ -1,0 +1,223 @@
+.app main { max-width: 640px; margin: auto; padding: max(18px, env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom)); display: grid; gap: 14px }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.quem { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--suave); color: var(--texto); display: grid; place-items: center; text-decoration: none; font-weight: 700 }
+.cartao { background: var(--cartao); border-radius: 20px; padding: 16px; box-shadow: 0 1px 3px var(--sombra); display: grid; gap: 10px }
+.linha { min-height: 44px; display: flex; align-items: center; border-top: 1px solid var(--linha) }
+h2 + .linha { border-top: 0 }
+ul { list-style: none; padding: 0 }
+li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--linha) }
+li:first-child { border-top: 0 }
+small { display: block }
+
+nav { position: fixed; inset: auto 0 0; z-index: 1; background: var(--cartao); border-top: 1px solid var(--linha); display: grid; grid-template-columns: 1fr 1.45fr 1.05fr 1.05fr 1.15fr; align-items: center; padding: 8px 0 calc(10px + env(safe-area-inset-bottom)) }
+nav a { color: var(--fraco); text-decoration: none; text-align: center; font-size: 13px; font-weight: 500; letter-spacing: -.02em; min-height: 48px; overflow-wrap: normal }
+nav a[aria-current] { color: var(--acao); font-weight: 700 }
+svg { width: 24px; height: 24px; margin: 0 auto 2px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+nav .marca, nav .seguranca, nav .contas, nav .recorrencias { display: none }
+nav .novo, nav .novo[aria-current] { width: 54px; height: 54px; margin: auto; border-radius: 18px; background: var(--acao); color: var(--sobre-acao); display: grid; place-items: center }
+.novo svg { margin: 0; stroke-width: 2.4 }
+@media (max-width: 899px) { .novo span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden } }
+@media (min-width: 900px) {
+  .app { padding-left: 240px }
+  .app main { padding-top: 32px; padding-bottom: 32px }
+  nav { inset: 0 auto 0 0; width: 240px; border-top: 0; border-right: 1px solid var(--linha); display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 24px 12px }
+  nav .marca { display: block; padding: 0 12px 16px }
+  nav a, nav .novo, nav .novo[aria-current], nav .seguranca, nav .contas, nav .recorrencias { display: flex; align-items: center; gap: 12px; width: auto; height: auto; margin: 0; padding: 0 12px; border-radius: 12px; font-size: 16px; letter-spacing: 0 }
+  nav a[aria-current]:not(.novo) { background: var(--suave) }
+  nav svg { margin: 0 }
+}
+
+/* ---------- dia a dia ---------- */
+.cartao h2 { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.cartao h2 a { font-size: 15px; min-height: 44px; margin: -10px 0; display: flex; align-items: center }
+.dinheiro.dinheiro { --campo: 64px; font-size: 30px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums }
+.par, .dois { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.par > div, .tres > div, .fora-transf, .so-caixinha { display: grid; gap: 8px; align-content: end }
+label .fora-transf, label .so-transf { display: inline }
+.opcoes { border: 0; padding: 4px; margin: 0; display: flex; background: var(--suave); border-radius: 12px }
+.opcoes legend { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.opcoes label { flex: 1; margin: 0; min-height: 44px; display: grid; place-items: center; border-radius: 9px; color: var(--fraco); cursor: pointer; text-align: center; position: relative }
+.opcoes input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+.opcoes label:has(:checked) { background: var(--cartao); color: var(--acao); box-shadow: 0 1px 3px var(--sombra) }
+.opcoes label:has(:focus-visible) { outline: 3px solid var(--acao) }
+.empilha { display: grid }
+.resumo { display: grid; gap: 2px; color: var(--fraco); font-weight: 500; text-decoration: none }
+.resumo strong { color: var(--texto) }
+.grande { font-size: 36px; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+.medio { font-size: 21px; font-variant-numeric: tabular-nums }
+.dois { border-top: 1px solid var(--linha); padding-top: 10px }
+.item { display: flex; align-items: center; gap: 12px; flex: 1; min-height: 44px; color: var(--texto); font-weight: 500; text-decoration: none }
+.cresce { flex: 1 }
+.cresce small { font-weight: 400 }
+.valor { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right }
+.valor small { font-weight: 400 }
+.ponto { width: 10px; height: 10px; margin: 0; flex: none }
+progress { appearance: none; display: block; width: 100%; height: 8px; margin-top: 6px; border: 0; border-radius: 9px; overflow: hidden; background: var(--suave) }
+progress::-webkit-progress-bar { background: var(--suave) }
+progress::-webkit-progress-value { background: var(--acao); border-radius: 9px }
+progress::-moz-progress-bar { background: var(--acao) }
+/* O respiro da primeira e da última linha já é o do bloco. */
+.cartao > ul:first-child { margin-top: -8px }
+.cartao > ul:last-child { margin-bottom: -8px }
+.pendente { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px }
+.acoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px }
+.acoes .botao, .acoes .botao2 { margin: 0; min-height: 44px; padding: 6px 8px; font-size: 15px }
+.lado { display: grid; grid-template-columns: 1fr auto; gap: 8px }
+.lado .botao2 { margin: 0; width: auto }
+.recado { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.recado > span { flex: 1; min-width: 0 }
+.recado > form { flex: none }
+.aviso .acoes { margin-top: 10px }
+.mes { display: flex; justify-content: space-between; align-items: center }
+.mes :is(a, button, span) { width: 44px; height: 44px; display: grid; place-items: center; font-size: 26px; text-decoration: none }
+.mes button { border: 0; padding: 0; background: none; color: var(--acao); font: inherit; font-size: 26px; cursor: pointer }
+.mes span { color: var(--borda) }
+summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center }
+details form { margin-bottom: 8px }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 }
+dt { color: var(--fraco) }
+dd { margin: 0; font-weight: 600 }
+ol { margin: 6px 0 0; padding-left: 22px }
+ol li { display: list-item; border: 0; padding: 2px 0 }
+summary::after { content: '+'; margin-left: auto; font-size: 22px; font-weight: 500; color: var(--acao) }
+[open] > summary::after { content: '−' }
+.categoria label { display: grid; gap: 6px }
+.categoria.categoria input[type=color] { padding: 5px; cursor: pointer }
+::-webkit-color-swatch-wrapper { padding: 0 }
+::-webkit-color-swatch { border: 0; border-radius: 7px }
+#pendentes:empty { display: none }
+
+/* Mostra só os campos que valem para a escolha feita; sem :has, aparecem todos. */
+.lancar:has([name=tipo][value=transferencia]:checked, [name=tipo][type=hidden][value=transferencia]) :is(.fora-transf, .so-gasto, .so-receita),
+.lancar:has([name=tipo][value=gasto]:checked, [name=tipo][type=hidden][value=gasto]) :is(.so-transf, .so-receita),
+.lancar:has([name=tipo][value=receita]:checked, [name=tipo][type=hidden][value=receita]) :is(.so-transf, .so-gasto),
+.conta:has([name=tipo_conta]:checked):not(:has([value=caixinha]:checked)) .so-caixinha,
+.conta:has([value=caixinha]:checked, [value=beneficio]:checked) .com-livre,
+.recorrencia:has([name=regra] :is([value=semana_mes], [value=semanal]):checked) .r-n,
+.recorrencia:not(:has([value=semana_mes]:checked)) .r-ordem,
+.recorrencia:not(:has([name=regra] :is([value=semana_mes], [value=semanal]):checked)) .r-semana,
+.recorrencia:not(:has([name=regra] [value=anual]:checked)) .r-mes,
+.recorrencia:not(:has([name=regra] :is([value=dia_mes], [value=anual]):checked)) .r-dia,
+.recorrencia:not(:has([name=regra] [value=dia_util]:checked)) .r-util,
+.recorrencia:not(:has([name=regra] [value=util_fim]:checked)) .r-fim { display: none }
+
+/* ---------- cartões ---------- */
+.texto { white-space: nowrap }
+.oculto { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.etiqueta { display: inline-block; margin-right: 6px; background: var(--suave); border-radius: 8px; padding: 2px 9px; font-size: 14px; font-weight: 600; color: var(--texto) }
+.opcoes a { flex: 1; min-height: 44px; display: grid; place-items: center; border-radius: 9px; color: var(--fraco); text-decoration: none }
+.opcoes form { flex: 1; display: grid }
+.opcoes button { min-height: 44px; border: 0; border-radius: 9px; background: none; color: var(--fraco); font-weight: 600; font-size: 15px }
+.opcoes button[aria-pressed=true], .opcoes a[aria-current] { background: var(--cartao); color: var(--acao); box-shadow: 0 1px 3px var(--sombra) }
+.finais { border: 0; padding: 0; margin: 6px 0 0 }
+.finais legend { font-size: 15px; font-weight: 600; padding: 0 }
+#conferir { gap: 14px }
+#conferir .marcar { font-weight: 500; margin: 0 }
+/* As opções de cada item só aparecem depois que a pessoa começa a marcar, e só no que ficou de fora. */
+.nao-esta { align-items: center }
+#conferir:not([data-livre]):not(:has([name=item]:checked)) .nao-esta, .pendente:has([name=item]:checked) .nao-esta { display: none }
+.pe { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); background: var(--cartao); border: 1px solid var(--linha); border-radius: 20px; padding: 12px 16px; display: grid; gap: 4px; box-shadow: 0 2px 12px var(--sombra) }
+.pe div { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.pe .botao, .pe .botao2 { min-height: 44px; margin-top: 4px }
+.lancar:not(:has(#conta [value^=k]:checked)) .so-cartao, .lancar:has(#conta [value^=k]:checked) .so-conta { display: none }
+.lancar:has([name=tipo][type=hidden][value=estorno]) :is(.so-transf, .so-receita) { display: none }
+@media (min-width: 900px) { .pe { bottom: 16px } }
+.pe.solto { position: static; box-shadow: none; gap: 8px }
+h2 > a { white-space: nowrap }
+.respostas { border: 0; margin: 0; padding: 0; display: grid; gap: 2px; min-width: 0 }
+.respostas legend { padding: 0; margin-bottom: 2px; color: var(--fraco) }
+.respostas .marcar { min-height: 44px; font-weight: 500; margin: 0 }
+.respostas .marcar span { min-width: 0; overflow-wrap: anywhere }
+.pendente > select { margin: 0 }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+#salvar { margin: 0 }
+.envios { display: grid; gap: 8px }
+.envios a { margin: 0 }
+
+/* ---------- previsão ---------- */
+.falta { color: light-dark(#b3261e, #ff9d94) }
+.alerta { display: grid; gap: 10px }
+.alerta ul { margin: 0 }
+.alerta li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px 0; border: 0 }
+.alerta :is(.botao, .botao2) { margin: 0 }
+svg.grafico { width: 100%; max-width: 460px; height: auto; margin: 0 auto; stroke: none }
+.grafico path { fill: none; stroke-width: 2.4; stroke-linejoin: round }
+.grafico .cheia { stroke: var(--acao) }
+.grafico .tracejada { stroke: var(--acao); stroke-dasharray: 5 4 }
+.grafico .cheia:has(+ .tracejada) { opacity: .5 }
+.grafico .zero { stroke: var(--borda); stroke-width: 1 }
+.grafico .cursor { stroke: var(--texto); stroke-width: 1; stroke-dasharray: 2 3 }
+.grafico .marca { fill: var(--cartao); stroke: var(--acao); stroke-width: 2.4 }
+.grafico text { font: 500 13px Figtree, system-ui, sans-serif; fill: var(--fraco) }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--acao) }
+#p-eventos { min-height: 44px }
+.conta-do-mes { grid-template-columns: 1fr auto; padding: 4px 0 8px }
+.conta-do-mes dd { text-align: right; font-variant-numeric: tabular-nums }
+summary.item { font-weight: 500 }
+
+/* ---------- importação ---------- */
+textarea { font: inherit; font-size: 16px; color: inherit; width: 100%; padding: 12px 14px; border: 1px solid var(--borda); border-radius: 12px; background: var(--cartao); resize: vertical }
+input[type=file][type=file] { padding: 12px 10px; font-size: 15px }
+::file-selector-button { font: inherit; font-weight: 600; color: var(--acao); border: 0; background: none; padding: 0 10px 0 0 }
+.lado input { height: var(--campo) }
+.tabela { overflow-x: auto; max-width: 100% }
+table { border-collapse: collapse; font-size: 15px }
+td { border: 1px solid var(--linha); padding: 6px 8px; white-space: nowrap }
+.resumo-formato { margin: 0; overflow-x: auto; font-size: 14px; background: var(--suave); border-radius: 12px; padding: 12px }
+.pendente > form, .pendente details form { margin: 0 0 8px }
+.pendente > form .botao2 { margin: 0 }
+
+/* ---------- classificar ---------- */
+.filtros { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px; scrollbar-width: none }
+.filtros a { flex: none; min-height: 44px; display: grid; place-items: center; padding: 0 14px; border-radius: 12px; border: 1px solid var(--borda); background: var(--cartao); color: var(--texto); font-weight: 600; font-size: 15px; text-decoration: none }
+.filtros a[aria-current] { border-color: var(--acao); color: var(--acao) }
+#classificar, .sugeridas { gap: 10px }
+#classificar { display: grid }
+#classificar .marcar, .sugeridas .marcar { font-weight: 500; margin: 0 }
+#classificar h2 small { font-weight: 500; color: var(--fraco) }
+.sugeridas h2 span { display: flex; align-items: center; gap: 10px }
+.loja details { margin-left: 34px }
+.loja details > div { display: grid; gap: 10px; padding-bottom: 8px }
+.loja summary { font-size: 15px; font-weight: 500; color: var(--fraco) }
+#classificar:not(:has(:checked)) .fichas { display: none }
+.pe.fichas { gap: 8px; padding: 12px 0 }
+.fichas p { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 0 16px }
+.fichas .texto.texto { border: 0; background: none; color: var(--acao); min-height: 44px; margin: -8px 0; padding: 0 }
+.par-de { border: 0; margin: 0; padding: 0 0 8px; display: grid; gap: 4px }
+.par-de legend { font-size: 15px; font-weight: 600; padding: 0 }
+.pe.fichas > div { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; grid-template-rows: repeat(2, 44px); justify-content: start; align-items: stretch; gap: 8px; overflow-x: auto; padding: 2px 16px }
+.fichas button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--borda); background: var(--cartao); color: var(--texto); font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap }
+@media (min-width: 900px) { .pe.fichas > div { display: flex; flex-wrap: wrap } .fichas button { min-height: 44px } }
+
+/* ---------- situação ---------- */
+.dois.so { border: 0; padding: 0 }
+.dois.so > :only-child { grid-column: 1 / -1 }
+.resumo small { font-weight: 400 }
+/* O círculo tem 22 px, e o toque, 44. */
+.quitar { flex: none; margin: 0 -11px }
+.quitar button { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center }
+.quitar + .item .ponto { display: none }
+.quitar button::before { content: ''; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--acao); border-radius: 50% }
+.quitar button:active::before { background: var(--acao) }
+.situacao { grid-template-columns: 1fr auto; align-items: center }
+.situacao .botao, .situacao .botao2 { margin: 0; min-height: 44px }
+.nao-esta select { --campo: 44px; font-size: 15px }
+
+/* O aviso acompanha a tela quando ela volta no meio da página. */
+.recado.preso { position: sticky; top: calc(8px + env(safe-area-inset-top)); z-index: 2; box-shadow: 0 2px 12px var(--sombra) }
+
+/* ---------- resposta ao toque ---------- */
+a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+a:active, button:active:not(:disabled), summary:active { opacity: .6 }
+nav a:active { opacity: 1; color: var(--acao) }
+/* Linha no topo enquanto a próxima tela vem; só aparece se demorar um pouco. */
+.indo::before { content: ''; position: fixed; inset: 0 auto auto 0; z-index: 9; height: 3px; width: 100%; background: var(--acao); transform-origin: left; animation: indo 4s cubic-bezier(.1, .7, .3, 1) .12s both }
+@keyframes indo { from { transform: scaleX(0) } to { transform: scaleX(.9) } }
+/* Troca de tela suave, com o menu parado; navegador antigo ignora. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .12s }
+  .app nav { view-transition-name: menu }
+}
+@media (prefers-reduced-motion: reduce) { .indo::before { animation: none } }
